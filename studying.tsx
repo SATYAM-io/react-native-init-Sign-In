@@ -121,3 +121,51 @@ const HomeScreen = () => {
 export default HomeScreen;
 
 const styles = StyleSheet.create({});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import React from "react";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+
+const USERS = [
+  { id: "1", name: "alice", role: "designer" },
+  { id: "2", name: "bob", role: "developer" },
+];
+
+const HomeScreen = () => {
+  return (
+    <View>
+      <FlatList
+        data={USERS}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={{ padding: 16, backgroundColor: "green" }}
+        renderItem={({ item }) => <Text>{item.name}</Text>}
+        ItemSeparatorComponent={() => {
+          <View style={{ height: 1, backgroundColor: "black" }} />;
+        }}
+      />
+    </View>
+  );
+};
+
+export default HomeScreen;
+
+const styles = StyleSheet.create({});
